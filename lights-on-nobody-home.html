@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lights On, Nobody Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7F4;--card:#fff;--ink:#0E1F2B;--mut:#6B7A80;--g:#137A4B;--g2:#1AA56B;--lime:#C8F145;--tint:#E6F4EC;--line:#E3E9E5;--offbg:#E6F4EC;--onbg:#FDE4E1;--ont:#B8432F;--bar:#BBD9CB;--sav:#EDF1DF;--navy:#0E1F2B;--dis:#9BA9A3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1217;--card:#121E26;--ink:#EAF2EE;--mut:#93A3A9;--g:#4FD08E;--g2:#2FBF7C;--tint:#17352A;--line:#22313A;--offbg:#17352A;--onbg:#3A1E1C;--ont:#F29B8B;--bar:#244B3C;--sav:#1D2A1C;--navy:#16303F;--dis:#3A4A50}}
+:root[data-theme="dark"]{--bg:#0A1217;--card:#121E26;--ink:#EAF2EE;--mut:#93A3A9;--g:#4FD08E;--g2:#2FBF7C;--tint:#17352A;--line:#22313A;--offbg:#17352A;--onbg:#3A1E1C;--ont:#F29B8B;--bar:#244B3C;--sav:#1D2A1C;--navy:#16303F;--dis:#3A4A50}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+h1,h2,h3,.pj{font-family:"Plus Jakarta Sans","DM Sans",system-ui,sans-serif;letter-spacing:-.03em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+header b{flex:1;font:700 16px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.av{width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--g);display:grid;place-items:center;font:700 14px "Plus Jakarta Sans"}
+main{padding:24px 20px}
+.eyebrow{font:700 12px "Plus Jakarta Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.hero{font-size:44px;line-height:1.02;font-weight:800;margin:10px 0 12px}
+.sub{color:var(--mut);font-size:17px}
+.quick{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--navy);color:#fff;border-radius:28px;padding:22px;margin:24px 0 32px;box-shadow:0 14px 30px rgba(14,31,43,.22);border:1px solid var(--line)}
+.quick .ic{flex:none;width:64px;height:64px;border-radius:20px;background:var(--lime);display:grid;place-items:center;color:var(--navy)}
+.quick .eyebrow{color:#9FB3B8;font-size:11px}
+.quick h3{font-size:21px;margin:4px 0}
+.quick p{color:#B6C5C8;font-size:14px;line-height:1.35}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 14px}
+.sh h2{font-size:25px;font-weight:700;margin-top:6px}
+.link{color:var(--g);font-weight:700;border-bottom:2px solid var(--g);padding-bottom:1px;font-size:15px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-bottom:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px}
+.big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.chip{width:50px;height:50px;border-radius:16px;background:var(--tint);display:grid;place-items:center;color:var(--g)}
+.num{font:800 40px "Plus Jakarta Sans";letter-spacing:-.04em}
+.big .num{font-size:52px;margin-top:34px}
+.lbl{color:var(--mut);font-size:15px;margin-top:4px}
+.up{font-size:14px;margin-top:14px;color:var(--mut)}.up b{color:var(--g)}
+.list{padding:0;overflow:hidden}
+.row{display:flex;gap:14px;padding:20px;border-bottom:1px solid var(--line);align-items:flex-start}
+.row:last-child{border:0}
+.row .ck{flex:none;width:48px;height:48px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--g)}
+.row .t{flex:1}.row h4{font:700 19px "Plus Jakarta Sans";letter-spacing:-.02em}
+.row p{color:var(--mut);margin:6px 0;font-size:15px}
+.row small{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:14px}
+.pill{background:var(--tint);color:var(--g);font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.back{width:48px;height:48px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.ttl{display:flex;gap:14px;align-items:center}
+.ttl h1{font-size:32px;font-weight:800;line-height:1.1;margin-top:4px}
+.banner{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:28px;padding:22px;margin:24px 0;font-size:17px;line-height:1.45}
+.banner em{font-style:normal;color:var(--lime);font-weight:700}
+.eqh{display:flex;justify-content:space-between;font:700 17px "Plus Jakarta Sans";margin-bottom:12px}.eqh span{color:var(--g);font-size:16px}
+.prog{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--g2);border-radius:9px;transition:width .3s}
+.eq{display:flex;align-items:center;gap:18px;padding:20px 22px;border-bottom:1px solid var(--line)}.eq:last-child{border:0}
+.box{flex:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--dis);background:transparent;display:grid;place-items:center;color:#fff}
+.box.on{background:var(--g2);border-color:var(--g2)}
+.eq .t{flex:1}.eq h4{font:700 21px "Plus Jakarta Sans";letter-spacing:-.02em}.eq p{color:var(--mut);font-size:14.5px;margin-top:4px}
+.sw{flex:none;width:112px;height:52px;border-radius:99px;display:flex;align-items:center;padding:5px;font:800 15px "Plus Jakarta Sans";transition:.2s}
+.sw.on{background:var(--onbg);color:var(--ont);justify-content:space-between;padding-left:22px}
+.sw.off{background:var(--offbg);color:var(--g);flex-direction:row-reverse;justify-content:space-between;padding-right:22px}
+.sw .k{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sav{display:flex;align-items:center;gap:12px;background:var(--sav);border-radius:24px;padding:16px;margin:20px 0}
+.sav .ic{width:56px;height:56px;border-radius:16px;background:var(--lime);color:var(--navy);display:grid;place-items:center}
+.sav .eyebrow{color:var(--mut);font-size:12px}.sav b{font:800 30px "Plus Jakarta Sans";letter-spacing:-.03em;display:block}.sav span.r{margin-left:auto;color:var(--mut);font-size:15px}
+.btn{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;background:var(--g);color:#fff;border-radius:24px;padding:24px;font:700 22px "Plus Jakarta Sans";letter-spacing:-.02em}
+.btn:disabled{background:var(--dis);cursor:not-allowed}
+.hint{text-align:center;color:var(--mut);font-size:15px;margin-top:14px}
+.outline{width:100%;display:flex;justify-content:center;gap:14px;align-items:center;border:2px solid var(--navy);border-radius:24px;padding:22px;font:700 21px "Plus Jakarta Sans";letter-spacing:-.02em;margin-top:20px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .outline{border-color:var(--ink)}}
+.chart{display:flex;align-items:flex-end;gap:12px;height:230px;margin-top:26px;position:relative;padding-bottom:0}
+.goal{position:absolute;left:0;right:0;border-top:2px dashed var(--dis);font-size:11px;color:var(--mut);text-align:right}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
+.bar{width:100%;max-width:44px;border-radius:12px 12px 6px 6px;background:var(--bar);transition:height .5s}
+.bar.hi{background:var(--g2)}.col em{font:700 13px "Plus Jakarta Sans";color:var(--g);font-style:normal;margin-bottom:6px}
+.days{display:flex;gap:12px;margin-top:12px;color:var(--mut);font-size:15px}.days span{flex:1;text-align:center}
+.gp{background:var(--bg);color:var(--mut);padding:10px 18px;border-radius:99px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.two .num{margin-top:22px}.two small{color:var(--g);font-size:15px;display:block;margin-top:10px}
+.mile{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--sav);border-radius:28px;padding:20px}
+.mile .ic{flex:none;width:76px;height:76px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--navy)}
+.mile h3{font-size:26px;margin:4px 0}.mile p{color:var(--mut);font-size:16px}
+.scan{background:#0B1419;border-radius:32px;aspect-ratio:1;position:relative;overflow:hidden;margin:24px 0;display:grid;place-items:center}
+.scan i{position:absolute;width:44px;height:44px;border:4px solid var(--lime)}
+.scan i:nth-child(1){top:36px;left:36px;border-right:0;border-bottom:0;border-radius:16px 0 0 0}
+.scan i:nth-child(2){top:36px;right:36px;border-left:0;border-bottom:0;border-radius:0 16px 0 0}
+.scan i:nth-child(3){bottom:36px;left:36px;border-right:0;border-top:0;border-radius:0 0 0 16px}
+.scan i:nth-child(4){bottom:36px;right:36px;border-left:0;border-top:0;border-radius:0 0 16px 0}
+.scan u{position:absolute;left:50px;right:50px;height:3px;background:var(--lime);box-shadow:0 0 18px var(--lime);animation:sc 2.2s ease-in-out infinite alternate}
+@keyframes sc{from{top:22%}to{top:78%}}
+.scan span{color:#7E9199;font-size:15px}
+.scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan i,.scan u{z-index:1}
+.scan span{position:absolute;z-index:1;bottom:22px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;border-radius:99px;font-size:14px;white-space:nowrap}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);font-size:18px;padding:18px;margin-top:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{max-width:480px;margin:0 auto;display:flex;justify-content:space-around;align-items:flex-end;padding:10px 8px 14px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mut);font:600 14px "DM Sans";min-width:72px}
+nav button.a{color:var(--g)}
+nav .sc{width:60px;height:50px;border-radius:16px;background:var(--navy);display:grid;place-items:center;color:#fff}
+nav button.sb{gap:8px}
+.rn{display:block;width:100%;font:800 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--line);padding:2px 0;margin-top:4px;outline:0;border-radius:0}.rn:focus{border-color:var(--g2)}
+.chips{display:flex;gap:10px;overflow-x:auto;margin:20px -20px 0;padding:0 20px 6px}
+.rc{flex:none;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}.rc.a{background:var(--navy);color:#fff;border-color:var(--navy)}.rc.add{color:var(--g);border-style:dashed}
+.addf{margin-top:14px;padding:16px}.addf input{width:100%;font:600 18px "DM Sans";padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.st{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}.st button{width:26px;height:26px;border-radius:8px;background:var(--tint);color:var(--g);font-weight:800}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chs .s{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px}.s.on{background:var(--onbg);color:var(--ont)}.s.off{background:var(--offbg);color:var(--g)}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;z-index:9;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translate(-50%,10px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo" id="lg"></div><b>Lights On, Nobody Home</b><div class="av">ST</div></header>
+<main id="m"></main>
+</div>
+<nav><div id="nv"></div></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+const I={
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
+scan:'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/>',
+home:'<path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+chk:'<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.3"/>',
+bars:'<path d="M3 21h18M6 21V10M10 21V4M14 21v-8M18 21V7"/>',
+leaf:'<path d="M5 20C3 10 9 3 21 3c0 11-6 17-14 15M5 20c3-6 6-9 10-11"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+arrow:'<path d="M4 12h16M14 6l6 6-6 6"/>',
+right:'<path d="m9 5 7 7-7 7"/>',
+left:'<path d="m15 5-7 7 7 7"/>',
+tick:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'};
+const ic=(n,s=24,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+document.getElementById('lg').innerHTML=`<span style="color:var(--lime)">${ic('bolt',22)}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=(name,l=8,f=4,a=2,on=[0,0,0])=>({name,eq:[{n:'Lights',d:'Ceiling tube lights',u:l,k:.1},{n:'Fans',d:'Ceiling fans',u:f,k:.15},{n:'Air conditioners',d:'Split AC units',u:a,k:.7}].map((e,i)=>({...e,on:!!on[i],ok:false,w:!!on[i]}))});
+const S={tab:'home',rooms:14,kwh:28.4,co2:8.6,adding:false,cur:0,list:[mk('Room A-204',8,4,2,[1,1,0]),mk('Lab C-108',12,6,2,[0,0,0]),mk('Room B-301',6,4,0,[0,0,0])],
+acts:[['Room A-204','All equipment switched off','12 min ago',2.8],['Lab C-108','Lights and AC switched off','48 min ago',4.2],['Room B-301','Fans switched off','Yesterday',1.1]]};
+Object.defineProperty(S,'eq',{get(){return S.list[S.cur].eq}});
+Object.defineProperty(S,'room',{get(){return S.list[S.cur].name}});
+const est=()=>S.eq.reduce((a,e)=>a+(e.w?e.u*e.k:0),0);
+const reset=()=>S.eq.forEach(x=>{x.ok=false;x.w=x.on});
+function save(){try{localStorage.setItem('lonh',JSON.stringify({list:S.list,cur:S.cur,rooms:S.rooms,kwh:S.kwh,co2:S.co2,acts:S.acts}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('lonh')||'null');if(s&&s.list&&s.list.length)Object.assign(S,s)}catch(e){}
+function addRoom(){const el=$('nn'),n=(el&&el.value||'').trim();if(!n)return toast('Enter a classroom name');if(S.list.some(r=>r.name.toLowerCase()===n.toLowerCase()))return toast('That room already exists');S.list.push(mk(n));S.cur=S.list.length-1;S.adding=false;save();render()}
+const week=[3.1,4.6,3.6,5.4,6.2,4.1,5.8],GOAL=5.5;
+const $=id=>document.getElementById(id);
+function greet(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
+function dateStr(){return new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+function home(){return `
+<div class="eyebrow">${dateStr()}</div>
+<h1 class="hero">${greet()},<br>Student.</h1>
+<p class="sub">Ready to make campus a little greener?</p>
+<button class="quick" data-go="scan"><span class="ic">${ic('scan',30)}</span><span style="flex:1"><div class="eyebrow">Quick action</div><h3>Scan Classroom QR</h3><p>Identify a room and begin your check</p></span>${ic('arrow',28)}</button>
+<div class="sh"><div><div class="eyebrow">Your impact</div><h2>Saving energy together</h2></div><button class="link" data-go="report">View report</button></div>
+<div class="grid">
+<div class="card big"><div class="chip">${ic('bolt',26)}</div><div><div class="num">${S.kwh.toFixed(1)}</div><div class="lbl">kWh saved this week</div><div class="up"><b>+18%</b> from last week</div></div></div>
+<div class="card"><div class="num" style="font-size:36px">${S.rooms}</div><div class="lbl">Rooms checked</div></div>
+<div class="card"><div class="num" style="font-size:36px">${S.co2.toFixed(1)} kg</div><div class="lbl">CO₂ avoided</div></div>
+</div>
+<div class="eyebrow">Classrooms</div><div class="sh"><h2>Room status</h2><button class="link" data-act="goadd">Add room</button></div>
+<div class="card list" style="margin-bottom:34px">${S.list.map((r,i)=>`<button class="row" data-room="${i}" style="width:100%;text-align:left;align-items:center"><div class="t"><h4>${esc(r.name)}</h4><div class="chs">${r.eq.map((e,j)=>`<span class="s ${e.on?'on':'off'}">${['Lights','Fans','AC'][j]} ${e.on?'ON':'OFF'}</span>`).join('')}</div></div>${ic('right',22)}</button>`).join('')}</div>
+<div class="eyebrow">Latest checks</div><div class="sh"><h2>Recent activity</h2></div>
+<div class="card list">${S.acts.map(a=>`<div class="row"><div class="ck">${ic('chk',26)}</div><div class="t"><h4>${esc(a[0])}</h4><p>${a[1]}</p><small>${ic('clock',18)} ${a[2]}</small></div><span class="pill">${a[3].toFixed(1)} kWh</span></div>`).join('')}</div>`}
+function scan(){return `
+<div class="eyebrow">Step 1</div><h1 class="hero" style="font-size:36px">Scan classroom QR</h1>
+<p class="sub">Point your camera at the QR code by the door.</p>
+<div class="scan"><video id="vid" playsinline muted></video><i></i><i></i><i></i><i></i><u></u><span id="ss">Starting camera…</span></div>
+<button class="btn" data-act="retry">Restart camera</button>
+<button class="btn alt" data-act="found">Use demo code (Room A-204)</button>
+<p class="hint">Video stays on your device and is never recorded.</p>`}
+function check(){
+const n=S.eq.filter(e=>!e.on&&e.ok).length,all=n===3;
+return `
+<div class="ttl"><button class="back" data-go="home">${ic('left',22,2.5)}</button><div style="flex:1;min-width:0"><div class="eyebrow">Classroom · tap name to edit</div><input id="rn" class="rn" value="${esc(S.room)}" maxlength="24" aria-label="Classroom name"></div></div>
+<div class="chips">${S.list.map((r,i)=>`<button class="rc ${i===S.cur?'a':''}" data-room="${i}">${esc(r.name)}</button>`).join('')}<button class="rc add" data-act="addform">+ New room</button></div>
+${S.adding?`<div class="card addf"><input id="nn" placeholder="e.g. Room D-101" maxlength="24"><button class="btn" data-act="add" style="font-size:18px;padding:16px;margin-top:10px">Add classroom</button></div>`:''}
+<div class="banner"><span style="color:var(--lime)">${ic('leaf',36)}</span><span>Check what is still running in this empty room. Switch it off, then mark it as <em>OFF</em>.</span></div>
+<div class="eqh">Equipment check<span>${n} of 3 confirmed</span></div>
+<div class="prog"><i style="width:${n/3*100}%"></i></div>
+<div class="card list">${S.eq.map((e,i)=>`<div class="eq"><button class="box ${e.ok?'on':''}" data-ck="${i}" aria-label="Confirm ${e.n}">${e.ok?ic('tick',22,3):''}</button><div class="t"><h4>${e.n}</h4><p>${e.d} · <span class="st"><button data-u="${i}" data-d="-1" aria-label="Fewer">−</button>${e.u}<button data-u="${i}" data-d="1" aria-label="More">+</button></span> units</p></div><button class="sw ${e.on?'on':'off'}" data-sw="${i}" aria-label="${e.n} ${e.on?'on':'off'}"><span>${e.on?'ON':'OFF'}</span><span class="k"></span></button></div>`).join('')}</div>
+<div class="sav"><div class="ic">${ic('bolt',28)}</div><div><div class="eyebrow">Estimated savings</div><b>${est().toFixed(1)} kWh</b></div><span class="r">from this check</span></div>
+<button class="btn" data-act="submit" ${all?'':'disabled'}>Submit checklist ${ic('arrow',24)}</button>
+<p class="hint">Switch every appliance off and check each confirmation box to submit.</p>`}
+function report(){const mx=7;return `
+<div class="card" style="margin-bottom:18px"><div class="eyebrow">Today</div><h2 style="font-size:24px;margin:6px 0 12px">Daily target</h2><div class="prog" style="margin:0 0 10px"><i style="width:75%"></i></div><p class="lbl" style="margin:0">75% of today’s sample target completed</p></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="eyebrow">Weekly progress</div><h2 style="font-size:32px;font-weight:700;margin-top:10px">Weekly progress</h2></div><span class="gp">Goal: 30 kWh</span></div>
+<div class="chart"><div class="goal" style="bottom:${GOAL/mx*100}%">GOAL</div>${week.map((v,i)=>`<div class="col">${i===4?`<em>${v}</em>`:''}<div class="bar ${i===4?'hi':''}" style="height:${v/mx*88}%"></div></div>`).join('')}</div>
+<div class="days">${'MTWTFSS'.split('').map(d=>`<span>${d}</span>`).join('')}</div></div>
+<div class="two"><div class="card"><div class="chip" style="width:46px;height:46px">${ic('chk',24)}</div><div class="num">${S.rooms}</div><div class="lbl">Total classrooms checked</div><small>+${S.rooms-10} this week</small></div>
+<div class="card"><div class="chip" style="width:46px;height:46px">${ic('leaf',24)}</div><div class="num">${S.co2.toFixed(1)} kg</div><div class="lbl">Estimated CO₂ avoided</div><small>Sample calculation</small></div></div>
+<button class="mile"><span class="ic">${ic('leaf',36)}</span><span style="flex:1"><div class="eyebrow" style="font-size:12px">Weekly milestone</div><h3>Campus Saver</h3><p>You completed checks on 5 different days.</p></span>${ic('right',24)}</button>
+<button class="outline" data-go="scan">${ic('scan',26)} Scan another classroom</button>`}
+function render(){
+$('m').innerHTML={home,scan,check,report}[S.tab==='checklist'?'check':S.tab]();
+S.tab==='scan'?startCam():stopCam();
+const T=[['home','Home','home'],['scan','Scan'],['checklist','Checklist','chk'],['report','Report','bars']];
+$('nv').innerHTML=T.map(t=>t[0]==='scan'?`<button class="sb ${S.tab==='scan'?'a':''}" data-go="scan"><span class="sc">${ic('scan',26)}</span>Scan</button>`:`<button class="${S.tab===t[0]?'a':''}" data-go="${t[0]}">${ic(t[2],28)}${t[1]}</button>`).join('');
+}
+function go(t){S.tab=t;render();scrollTo(0,0)}
+let stream=null,raf=0,det=null;
+function stopCam(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function openRoom(n){let i=S.list.findIndex(r=>r.name.toLowerCase()===n.toLowerCase());if(i<0){S.list.push(mk(n));i=S.list.length-1}S.cur=i;reset();save();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}go('checklist')}
+function onCode(val){
+ const t=val.trim();let name=null;
+ const m=t.match(/([A-Za-z]-?\d{2,3})/);
+ if(m){const c=m[1].toUpperCase().replace(/^([A-Z])(\d)/,'$1-$2');const ex=S.list.find(r=>r.name.toUpperCase().includes(c));name=ex?ex.name:(/lab/i.test(t)?'Lab ':'Room ')+c}
+ if(!name){toast('Not a classroom QR code');stopCam();setTimeout(()=>{if(S.tab==='scan')startCam()},1500);return}
+ openRoom(name)
+}
+async function startCam(){
+ stopCam();
+ const v=$('vid'),ss=$('ss');if(!v)return;
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('nocam');
+  const my=stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  if(S.tab!=='scan'||stream!==my){my.getTracks().forEach(t=>t.stop());return}
+  v.srcObject=my;await v.play();ss.textContent='Looking for a code…';
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){det=null}}
+  const tick=async()=>{
+   if(S.tab!=='scan'||stream!==my)return;
+   if(v.readyState>=2&&v.videoWidth){
+    let val=null;
+    try{
+     if(det){const r=await det.detect(v);if(r[0])val=r[0].rawValue}
+     else if(window.jsQR){cv.width=Math.min(640,v.videoWidth);cv.height=Math.round(cv.width*v.videoHeight/v.videoWidth);cx.drawImage(v,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height);const r=jsQR(im.data,im.width,im.height);if(r)val=r.data}
+    }catch(e){}
+    if(val)return onCode(val);
+   }
+   raf=requestAnimationFrame(tick);
+  };
+  tick();
+ }catch(e){
+  stopCam();
+  if(ss)ss.textContent=e&&e.name==='NotAllowedError'?'Camera blocked. Allow access, then restart.':'Camera unavailable here. Try opening in your browser.';
+ }
+}
+function toast(s){const d=document.createElement('div');d.className='toast';d.textContent=s;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-go],[data-act],[data-ck],[data-sw],[data-room],[data-u]');if(!b)return;
+const d=b.dataset;
+if(d.go)return go(d.go);
+if(d.room!==undefined){S.cur=+d.room;reset();save();return go('checklist')}
+if(d.u!==undefined){const q=S.eq[d.u];q.u=Math.max(0,Math.min(99,q.u+ +d.d));if(q.on)q.w=true;save();return render()}
+if(d.act==='addform'){S.adding=!S.adding;render();return setTimeout(()=>{const x=$('nn');x&&x.focus()},50)}
+if(d.act==='goadd'){S.adding=true;return go('checklist')}
+if(d.act==='add')return addRoom();
+if(d.act==='retry')return startCam();
+if(d.act==='found')return openRoom('Room A-204');
+if(d.sw!==undefined){const q=S.eq[d.sw];q.on=!q.on;if(q.on){q.ok=false;q.w=true}save();return render()}
+if(d.ck!==undefined){const q=S.eq[d.ck];if(q.on)return toast('Switch it off first');q.ok=!q.ok;return render()}
+if(d.act==='submit'){const k=est();
+S.acts.unshift([S.room,'All equipment switched off','Just now',k]);S.acts=S.acts.slice(0,5);
+S.rooms++;S.kwh+=k;S.co2+=k*.3;S.eq.forEach(x=>{x.ok=false;x.w=false});save();go('home');toast('Check submitted. Thanks!')}
+});
+document.addEventListener('input',e=>{if(e.target.id==='rn'){S.list[S.cur].name=e.target.value;save()}});
+document.addEventListener('change',e=>{if(e.target.id==='rn'){const r=S.list[S.cur];r.name=r.name.trim()||'Unnamed room';save();render()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='rn')e.target.blur();if(e.target.id==='nn')addRoom()});
+render();
+</script>
+</body>
+</html>
